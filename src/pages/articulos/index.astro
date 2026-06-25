@@ -1,0 +1,41 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import { getCollection } from 'astro:content';
+
+const allArticles = await getCollection('articulos', ({ data }) => !data.draft);
+const sortedArticles = allArticles.sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<BaseLayout
+  title="Artículos"
+  description="Artículos sobre fotografía, reseñas de equipo y tutoriales para fotógrafos en México."
+>
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <header class="mb-10">
+      <h1 class="text-3xl sm:text-4xl font-bold text-primary">Artículos</h1>
+      <p class="mt-3 text-lg text-secondary">
+        Reseñas, tutoriales y noticias del mundo de la fotografía.
+      </p>
+    </header>
+
+    {sortedArticles.length > 0 ? (
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {sortedArticles.map((article) => (
+          <ArticleCard
+            title={article.data.title}
+            description={article.data.description}
+            pubDate={article.data.pubDate}
+            category={article.data.category}
+            slug={article.slug}
+            author={article.data.author}
+          />
+        ))}
+      </div>
+    ) : (
+      <p class="text-secondary text-center py-12">No hay artículos publicados aún.</p>
+    )}
+  </section>
+</BaseLayout>

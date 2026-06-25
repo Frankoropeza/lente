@@ -1,0 +1,37 @@
+---
+const navLinks = [
+  { href: '/', label: 'Inicio' },
+  { href: '/articulos', label: 'Artículos' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="border-b border-gray-100 bg-white/95 backdrop-blur-sm sticky top-0 z-50">
+  <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2 group">
+      <span class="text-2xl">📷</span>
+      <span class="text-xl font-bold tracking-tight text-primary group-hover:text-accent transition-colors">
+        LENTE
+      </span>
+    </a>
+
+    <ul class="flex items-center gap-8">
+      {navLinks.map(({ href, label }) => (
+        <li>
+          <a
+            href={href}
+            class:list={[
+              'text-sm font-medium transition-colors hover:text-accent',
+              currentPath === href || (href !== '/' && currentPath.startsWith(href))
+                ? 'text-accent'
+                : 'text-secondary',
+            ]}
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</header>

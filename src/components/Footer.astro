@@ -1,0 +1,42 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-primary text-white/70 mt-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <a href="/" class="flex items-center gap-2 mb-4">
+          <span class="text-2xl">📷</span>
+          <span class="text-xl font-bold text-white">LENTE</span>
+        </a>
+        <p class="text-sm leading-relaxed">
+          Tu guía de fotografía en México. Reseñas, tutoriales y todo lo que necesitas para capturar el mundo.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Secciones</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/articulos" class="hover:text-accent transition-colors">Artículos</a></li>
+          <li><a href="/" class="hover:text-accent transition-colors">Reseñas de equipo</a></li>
+          <li><a href="/" class="hover:text-accent transition-colors">Tutoriales</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Categorías</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a href="/" class="hover:text-accent transition-colors">Cámaras</a></li>
+          <li><a href="/" class="hover:text-accent transition-colors">Lentes</a></li>
+          <li><a href="/" class="hover:text-accent transition-colors">Iluminación</a></li>
+          <li><a href="/" class="hover:text-accent transition-colors">Accesorios</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 mt-10 pt-6 text-center text-sm">
+      <p>&copy; {currentYear} Lente. Todos los derechos reservados. Hecho en México.</p>
+    </div>
+  </div>
+</footer>

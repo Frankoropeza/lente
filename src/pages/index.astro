@@ -1,0 +1,101 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroSection from '@/components/HeroSection.astro';
+import ArticleCard from '@/components/ArticleCard.astro';
+import { getCollection } from 'astro:content';
+
+const allArticles = await getCollection('articulos', ({ data }) => !data.draft);
+const latestArticles = allArticles
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+const categories = [
+  { name: 'Cámaras', icon: '📸', description: 'Réflex, mirrorless y compactas' },
+  { name: 'Lentes', icon: '🔭', description: 'Gran angular, teleobjetivo y prime' },
+  { name: 'Iluminación', icon: '💡', description: 'Flash, softbox y reflectores' },
+  { name: 'Accesorios', icon: '🎒', description: 'Trípodes, filtros y mochilas' },
+  { name: 'Software', icon: '🖥️', description: 'Edición, revelado y gestión' },
+];
+---
+
+<BaseLayout
+  title="Lente"
+  description="Tu guía de fotografía en México. Reseñas, tutoriales y noticias sobre cámaras, lentes y equipo fotográfico."
+>
+  <HeroSection />
+
+  <!-- Últimos artículos -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="flex items-center justify-between mb-10">
+      <h2 class="text-2xl sm:text-3xl font-bold text-primary">Últimos artículos</h2>
+      <a href="/articulos" class="text-sm font-medium text-accent hover:text-orange-600 transition-colors">
+        Ver todos &rarr;
+      </a>
+    </div>
+
+    {latestArticles.length > 0 ? (
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {latestArticles.map((article) => (
+          <ArticleCard
+            title={article.data.title}
+            description={article.data.description}
+            pubDate={article.data.pubDate}
+            category={article.data.category}
+            slug={article.slug}
+            author={article.data.author}
+          />
+        ))}
+      </div>
+    ) : (
+      <p class="text-secondary text-center py-12">Próximamente nuevos artículos.</p>
+    )}
+  </section>
+
+  <!-- Reseñas de Equipo -->
+  <section class="bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+      <div class="text-center mb-12">
+        <h2 class="text-2xl sm:text-3xl font-bold text-primary">Reseñas de Equipo</h2>
+        <p class="mt-3 text-secondary max-w-2xl mx-auto">
+          Análisis detallados del equipo fotográfico más relevante, probado en las condiciones reales de México.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-xl p-6 text-center border border-gray-100">
+          <span class="text-4xl block mb-4">📸</span>
+          <h3 class="font-bold text-primary mb-2">Cámaras</h3>
+          <p class="text-sm text-secondary">Las mejores cámaras para cada tipo de fotógrafo y presupuesto.</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 text-center border border-gray-100">
+          <span class="text-4xl block mb-4">🔭</span>
+          <h3 class="font-bold text-primary mb-2">Lentes</h3>
+          <p class="text-sm text-secondary">Comparativas y reseñas de objetivos para cada montura.</p>
+        </div>
+        <div class="bg-white rounded-xl p-6 text-center border border-gray-100">
+          <span class="text-4xl block mb-4">💡</span>
+          <h3 class="font-bold text-primary mb-2">Iluminación</h3>
+          <p class="text-sm text-secondary">Desde flashes portátiles hasta setups de estudio completos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categorías -->
+  <section id="categorias" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="text-center mb-12">
+      <h2 class="text-2xl sm:text-3xl font-bold text-primary">Explora por categoría</h2>
+      <p class="mt-3 text-secondary">Todo lo que necesitas, organizado para que lo encuentres fácil.</p>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+      {categories.map(({ name, icon, description }) => (
+        <div class="group bg-white border border-gray-100 rounded-xl p-5 text-center hover:border-accent hover:shadow-md transition-all duration-300 cursor-pointer">
+          <span class="text-3xl block mb-3 group-hover:scale-110 transition-transform">{icon}</span>
+          <h3 class="font-semibold text-primary text-sm">{name}</h3>
+          <p class="text-xs text-secondary mt-1">{description}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,58 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  pubDate: Date;
+  category: string;
+  slug: string;
+  author: string;
+}
+
+const { title, description, pubDate, category, slug, author } = Astro.props;
+
+const categoryColors: Record<string, string> = {
+  'reseñas': 'bg-blue-100 text-blue-800',
+  'tutoriales': 'bg-green-100 text-green-800',
+  'noticias': 'bg-accent/10 text-accent',
+  'tecnica': 'bg-purple-100 text-purple-800',
+};
+
+const formattedDate = pubDate.toLocaleDateString('es-MX', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+---
+
+<article class="group border border-gray-100 rounded-xl overflow-hidden hover:shadow-lg transition-shadow duration-300">
+  <div class="p-6">
+    <div class="flex items-center gap-3 mb-3">
+      <span class:list={['text-xs font-semibold px-2.5 py-1 rounded-full', categoryColors[category] || 'bg-gray-100 text-gray-800']}>
+        {category.charAt(0).toUpperCase() + category.slice(1)}
+      </span>
+      <time datetime={pubDate.toISOString()} class="text-xs text-secondary">
+        {formattedDate}
+      </time>
+    </div>
+
+    <h3 class="text-lg font-bold text-primary group-hover:text-accent transition-colors leading-snug">
+      <a href={`/articulos/${slug}`} class="hover:underline">
+        {title}
+      </a>
+    </h3>
+
+    <p class="mt-2 text-sm text-secondary leading-relaxed line-clamp-3">
+      {description}
+    </p>
+
+    <div class="mt-4 flex items-center justify-between">
+      <span class="text-xs text-secondary">{author}</span>
+      <a
+        href={`/articulos/${slug}`}
+        class="text-sm font-medium text-accent hover:text-orange-600 transition-colors"
+      >
+        Leer más &rarr;
+      </a>
+    </div>
+  </div>
+</article>
