@@ -2,7 +2,6 @@
   "name": "lente",
   "type": "module",
   "version": "1.0.0",
-  "description": "Lente — Tienda y blog de fotografía, lentes y cámaras en México",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -11,13 +10,27 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/check": "^0.9.0",
-    "@astrojs/mdx": "^3.1.0",
-    "@astrojs/sitemap": "^3.2.0",
-    "@astrojs/tailwind": "^5.1.0",
-    "@astrojs/ts-plugin": "^1.10.0",
-    "astro": "^4.16.0",
-    "tailwindcss": "^3.4.0",
-    "typescript": "^5.6.0"
-  }
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3",
+    "typescript": "^6.0.0",
+    "tailwindcss": "^3.4.17"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "overrides": {
+    "astro": {
+      "sharp": "$sharp"
+    },
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    }
+  },
+  "optionalDependencies": {
+    "sharp": "file:config/disabled-sharp"
+  },
+  "description": "Lente — Tienda y blog de fotografía, lentes y cámaras en México"
 }

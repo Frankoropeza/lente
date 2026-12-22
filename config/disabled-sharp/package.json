@@ -1,0 +1,7 @@
+{
+  "name": "disabled-optional-image-processor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Excluye el procesador opcional de imágenes de Astro en todas las plataformas de este sitio estático.",
+  "os": ["none"]
+}
